@@ -1,10 +1,12 @@
-# appstudiodesign.com
+# appstudiodesign.com static pages
 
-Static site for App Studio Design, served by GitHub Pages with the custom domain `appstudiodesign.com` (see `CNAME`).
+Static HTML, no build step. These files are served by GitHub Pages from the public repo
+https://github.com/loveiirun/appstudiodesign-site (branch `main`, root folder) with the custom
+domain `appstudiodesign.com` (see the `CNAME` file). Keep this folder and that repo in sync.
 
 Pages:
-- `/` - landing page listing the apps
-- `/hotelcircuit/privacy.html` - HotelCircuit privacy policy
-- `/hotelcircuit/support.html` - HotelCircuit support and FAQ
+- https://appstudiodesign.com/  (landing page)
+- https://appstudiodesign.com/hotelcircuit/privacy.html  (App Store "Privacy Policy URL")
+- https://appstudiodesign.com/hotelcircuit/support.html  (App Store "Support URL")
 
-Support contact: support@appstudiodesign.com
+The app links to the privacy and support URLs from Profile > About. They must be live before App Store review.
