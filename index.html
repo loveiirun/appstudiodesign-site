@@ -3,20 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App Studio Design</title>
-<link rel="stylesheet" href="style.css">
+<title>App Studio Design &middot; Independent iOS apps</title>
+<meta name="description" content="App Studio Design makes independent iOS apps, including HotelCircuit.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body>
-<h1>App Studio Design</h1>
-<p class="meta">iPhone apps by Christopher Tung</p>
+<body class="studio">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0f766e"/><path d="M9 22V10h4.2c3 0 4.8 1.6 4.8 4s-1.8 4-4.8 4h-1.4v4H9zm2.8-6.4h1.2c1.4 0 2.2-.6 2.2-1.6s-.8-1.6-2.2-1.6h-1.2v3.2z" fill="#fff"/><circle cx="22.5" cy="20.5" r="2.5" fill="#f59e0b"/></svg><span>App Studio Design</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/#apps" aria-current="page">Apps</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Independent iOS studio</p>
+      <h1>Small, focused apps for iPhone.</h1>
+      <p class="lead">App Studio Design is an independent studio making iOS apps for fitness, the kitchen, and play. We care about clean design, privacy, and apps that work well without getting in your way.</p>
+    </div>
+  </section>
 
-<h2>HotelCircuit</h2>
-<p>Quick circuit workouts and interval timers for when you&rsquo;re traveling and training in a hotel room or hotel gym.</p>
-<p><a href="hotelcircuit/privacy.html">Privacy Policy</a> &middot; <a href="hotelcircuit/support.html">Support</a></p>
+  <section class="section" id="apps">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Apps</h2>
+        <p>More on the way</p>
+      </div>
+      <div class="grid">
 
-<h2>Contact</h2>
-<p><a href="mailto:support@appstudiodesign.com">support@appstudiodesign.com</a></p>
+        <!-- Featured app -->
+        <article class="card featured tint-hotelcircuit">
+          <div class="featured-main">
+            <div class="card-top">
+              <div class="app-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 16h24"/><path d="M8 10v12M24 10v12"/><path d="M12 12.5v7M20 12.5v7"/></svg></div>
+              <div>
+                <h3><a href="/hotelcircuit/">HotelCircuit</a></h3>
+                <p class="kind">Fitness &middot; iPhone</p>
+              </div>
+              <span class="badge soon">Coming soon to the App Store</span>
+            </div>
+            <p class="desc">Workouts that fit wherever you train: a hotel room, a hotel gym, or a full gym. HotelCircuit builds circuits and strength sessions around the equipment you have, works with Apple Health and Apple Fitness, and lets you log weights and reps to see when to go heavier.</p>
+            <div class="links">
+              <a href="/hotelcircuit/">Learn more &rarr;</a>
+              <a href="/hotelcircuit/support.html">Support</a>
+              <a href="/hotelcircuit/privacy.html">Privacy Policy</a>
+            </div>
+          </div>
+          <ul class="feature-list">
+            <li>Hotel room, hotel gym, or full gym workouts</li>
+            <li>Circuits, supersets, and traditional sets</li>
+            <li>Apple Health and Apple Fitness integration</li>
+            <li>Weight and rep logging with progression tips</li>
+          </ul>
+        </article>
 
-<footer>&copy; 2026 Christopher Tung</footer>
+        <article class="card tint-pantryai">
+          <div class="card-top">
+            <div class="app-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13h18l-1.6 12.2a2 2 0 0 1-2 1.8H10.6a2 2 0 0 1-2-1.8L7 13z"/><path d="M11 13c0-3 2.2-5 5-5s5 2 5 5"/><path d="M23 5l.8 1.9L25.7 7.7l-1.9.8L23 10.4l-.8-1.9-1.9-.8 1.9-.8z" fill="#fff" stroke="none"/></svg></div>
+            <div>
+              <h3><a href="/pantryai/">PantryAI</a></h3>
+              <p class="kind">Food &amp; recipes &middot; iPhone</p>
+            </div>
+          </div>
+          <span class="badge planned" style="align-self:flex-start">Coming soon</span>
+          <p class="desc">AI recipe ideas from what&rsquo;s already in your pantry.</p>
+          <div class="links"><a href="/pantryai/">Learn more &rarr;</a></div>
+        </article>
+
+        <article class="card tint-iron-meridian">
+          <div class="card-top">
+            <div class="app-icon"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l9 3.2v7.4c0 5.6-3.7 10.4-9 12.4-5.3-2-9-6.8-9-12.4V7.2L16 4z"/><path d="M16 9v13"/><path d="M11.5 13.5h9"/></svg></div>
+            <div>
+              <h3><a href="/iron-meridian/">Iron Meridian</a></h3>
+              <p class="kind">Strategy game &middot; iPhone</p>
+            </div>
+          </div>
+          <span class="badge planned" style="align-self:flex-start">Coming soon</span>
+          <p class="desc">A real-time strategy game for iOS.</p>
+          <div class="links"><a href="/iron-meridian/">Learn more &rarr;</a></div>
+        </article>
+
+        <article class="card placeholder">
+          <div class="card-top">
+            <div class="app-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M16 9v14M9 16h14"/></svg></div>
+            <div>
+              <h3>More apps</h3>
+              <p class="kind">In the works</p>
+            </div>
+          </div>
+          <p class="desc">New apps are on the way. Check back soon.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="contact">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Questions, feedback, or support for any of our apps.</p>
+      </div>
+      <a class="btn" href="mailto:support@appstudiodesign.com">support@appstudiodesign.com</a>
+    </div>
+  </section>
+</main>
+<footer class="sitefoot">
+  <div class="wrap">
+    <span>&copy; 2026 App Studio Design &middot; Independent iOS apps by Christopher Tung</span>
+    <span><a href="mailto:support@appstudiodesign.com">support@appstudiodesign.com</a></span>
+  </div>
+</footer>
 </body>
 </html>

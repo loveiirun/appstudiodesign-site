@@ -1,5 +1,163 @@
-:root { color-scheme: light dark; }
-body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 42rem; margin: 2.5rem auto; padding: 0 1.25rem; color: #1d1d1f; background: #fff; }
-@media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #111; } a { color: #6cb4ff; } }
-h1 { font-size: 2rem; line-height: 1.2; } h2 { margin-top: 2rem; font-size: 1.3rem; }
-.meta { color: #6e6e73; font-size: .95rem; } footer { margin-top: 3rem; color: #6e6e73; font-size: .9rem; }
+/* App Studio Design site styles. Original, no external assets. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-2: #f3f1eb;
+  --text: #1b1d22;
+  --muted: #5f6470;
+  --line: #e6e3db;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --shadow: 0 1px 2px rgba(20, 22, 28, .05), 0 12px 32px -18px rgba(20, 22, 28, .25);
+
+  /* App accent colors (used by card icons and app pages) */
+  --hotelcircuit-a: #0d9488;
+  --hotelcircuit-b: #14b8a6;
+  --pantryai-a: #d97706;
+  --pantryai-b: #f59e0b;
+  --iron-meridian-a: #4f46e5;
+  --iron-meridian-b: #7c3aed;
+  --placeholder-a: #64748b;
+  --placeholder-b: #94a3b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-2: #1d212a;
+    --text: #eef0f4;
+    --muted: #a3a8b5;
+    --line: #2a2f3a;
+    --accent: #2dd4bf;
+    --accent-ink: #062a26;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 40px -20px rgba(0, 0, 0, .7);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+img, svg { max-width: 100%; }
+
+/* ---------- Document pages (privacy, support) ---------- */
+body:not(.studio) { max-width: 42rem; margin: 2.5rem auto; padding: 0 1.25rem; }
+body:not(.studio) h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -.01em; }
+body:not(.studio) h2 { margin-top: 2rem; font-size: 1.3rem; }
+.meta { color: var(--muted); font-size: .95rem; }
+body:not(.studio) footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Studio pages ---------- */
+.wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+.topbar { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 88%, transparent); position: sticky; top: 0; backdrop-filter: saturate(1.4) blur(10px); z-index: 10; }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
+.brand .mark { width: 30px; height: 30px; flex: none; }
+.nav { display: flex; gap: 1.25rem; font-size: .95rem; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover, .nav a[aria-current] { color: var(--text); }
+
+.hero { padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2rem, 5vw, 3.5rem); position: relative; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: -40% -10% auto auto; width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.eyebrow { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 .75rem; }
+.hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 1rem; max-width: 18ch; }
+.hero .lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--muted); max-width: 56ch; margin: 0; }
+
+.section { padding: 1rem 0 3rem; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.section-head h2 { font-size: 1.4rem; letter-spacing: -.01em; margin: 0; }
+.section-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.grid > * { min-width: 0; }
+@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+/* App card. Add .featured to span the full row. Set the icon colors with --a / --b. */
+.card {
+  --a: var(--placeholder-a); --b: var(--placeholder-b);
+  display: flex; flex-direction: column; gap: .9rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 1.4rem; box-shadow: var(--shadow);
+  transition: transform .18s ease, border-color .18s ease;
+}
+.card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--a) 45%, var(--line)); }
+.card-top { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem; }
+.card-top > div:not(.app-icon) { min-width: 0; }
+.app-icon {
+  width: 56px; height: 56px; border-radius: 14px; flex: none;
+  background: linear-gradient(140deg, var(--a), var(--b));
+  display: grid; place-items: center; color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 16px -8px var(--a);
+}
+.app-icon svg { width: 30px; height: 30px; }
+.card h3 { margin: 0; font-size: 1.2rem; letter-spacing: -.01em; }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card .kind { color: var(--muted); font-size: .88rem; margin: .1rem 0 0; }
+.card p.desc { margin: 0; color: var(--muted); }
+.card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: .95rem; font-weight: 600; }
+.card .links a { text-decoration: none; }
+.card .links a:hover { text-decoration: underline; }
+
+.badge { display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: .25rem .6rem; border-radius: 999px; white-space: nowrap; max-width: 100%; }
+.badge.soon { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.badge.planned { color: var(--muted); background: var(--surface-2); }
+.card-top .badge { margin-left: auto; }
+
+.card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; padding: 1.8rem; background:
+  linear-gradient(135deg, color-mix(in srgb, var(--a) 9%, var(--surface)), var(--surface) 60%); }
+.card.featured .app-icon { width: 72px; height: 72px; border-radius: 18px; }
+.card.featured .app-icon svg { width: 38px; height: 38px; }
+.card.featured h3 { font-size: 1.6rem; }
+.card.featured p.desc { font-size: 1.05rem; }
+.featured-main { display: flex; flex-direction: column; gap: 1rem; }
+.feature-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; align-content: center; }
+.feature-list li { display: flex; gap: .6rem; align-items: flex-start; font-size: .97rem; }
+.feature-list li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--a); margin-top: .55rem; flex: none; }
+@media (max-width: 760px) { .card.featured { grid-template-columns: 1fr; } }
+
+.card.placeholder { border-style: dashed; box-shadow: none; background: transparent; }
+.card.placeholder .app-icon { background: var(--surface-2); color: var(--muted); box-shadow: none; border: 1px dashed var(--line); }
+
+.btn { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.05rem; border-radius: 12px; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+
+.contact { margin: 1rem 0 3.5rem; padding: clamp(1.5rem, 4vw, 2.25rem); border-radius: 22px; background: var(--surface-2); border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.contact h2 { margin: 0 0 .25rem; font-size: 1.3rem; }
+.contact p { margin: 0; color: var(--muted); }
+
+.sitefoot { border-top: 1px solid var(--line); padding: 1.6rem 0 2.4rem; color: var(--muted); font-size: .9rem; }
+.sitefoot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+.sitefoot a { color: var(--muted); }
+
+/* ---------- App landing / coming-soon pages ---------- */
+.app-hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0 2rem; }
+.app-hero .app-icon { width: 88px; height: 88px; border-radius: 22px; margin-bottom: 1.25rem; }
+.app-hero .app-icon svg { width: 46px; height: 46px; }
+.app-hero h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.03em; line-height: 1.1; margin: .6rem 0 .75rem; }
+.app-hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 58ch; margin: 0 0 1.5rem; }
+.app-hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.crumbs { font-size: .9rem; color: var(--muted); margin: 0 0 1.25rem; }
+.crumbs a { color: var(--muted); }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+@media (max-width: 760px) { .features { grid-template-columns: 1fr; } }
+.feature { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem; }
+.feature h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.feature p { margin: 0; color: var(--muted); font-size: .97rem; }
+.tint-hotelcircuit { --a: var(--hotelcircuit-a); --b: var(--hotelcircuit-b); }
+.tint-pantryai { --a: var(--pantryai-a); --b: var(--pantryai-b); }
+.tint-iron-meridian { --a: var(--iron-meridian-a); --b: var(--iron-meridian-b); }
